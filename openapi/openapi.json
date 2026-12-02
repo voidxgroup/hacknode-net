@@ -3,7 +3,7 @@
   "info": {
     "title": "HackNode IP Risk, Proxy & AI Crawler Intelligence API",
     "version": "1.4.0",
-    "description": "Sub-millisecond IPv4/IPv6 risk scoring, datacenter/mobile CGNAT/residential proxy/VPN/Tor detection, 14-day threat time-decay, official AI crawler verification, ASN & Country intelligence, and bulk log analysis.",
+    "description": "Sub-millisecond IPv4/IPv6 risk scoring, datacenter/mobile CGNAT/residential proxy/VPN/Tor detection, official AI crawler verification, ASN & Country intelligence, and bulk log analysis.",
     "contact": {
       "name": "HackNode",
       "url": "https://hacknode.net"
@@ -170,14 +170,6 @@
         ],
         "responses": {
           "200": { "description": "Plain-text rule snippet" }
-        }
-      }
-    },
-    "/v1/feedback/false-positive": {
-      "post": {
-        "summary": "Submit a Turnstile-verified IP/CIDR false-positive classification report",
-        "responses": {
-          "201": { "description": "Report queued for review" }
         }
       }
     },
