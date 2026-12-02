@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    name: Validate SDKs, OpenAPI & Scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate OpenAPI 3.1 JSON
+        run: |
+          python3 -c '
+          import json
+          spec = json.load(open("openapi/openapi.json"))
+          assert spec.get("openapi") == "3.1.0"
+          assert "/v1/lookup/{ip}" in spec.get("paths", {})
+          print("OpenAPI paths:", len(spec["paths"]))
+          '
+
+      - name: Validate Shell Scripts
+        run: |
+          bash -n cli/hn
+          bash -n integrations/nginx-auto-sync/sync-ai-bots.sh
+
+      - name: Validate Python SDK
+        run: |
+          python3 -m py_compile sdks/python/hacknode.py
+
+      - name: Setup Go & Validate Go SDK
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: |
+          cd sdks/go && go vet ./... && go build ./...
+
+      - name: Setup Node & Validate TypeScript SDK
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          npx --yes typescript@5.7.2 --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM sdks/typescript/index.ts

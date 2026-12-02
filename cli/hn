@@ -3,10 +3,11 @@ set -euo pipefail
 
 # hn — Lightweight CLI for HackNode (https://hacknode.net)
 # Usage:
-#   ./hn                       # Inspect your own public IP
-#   ./hn 20.171.207.12         # Inspect a single IPv4 / IPv6
-#   ./hn AS13335               # Inspect an ASN
-#   cat access.log | ./hn bulk # Extract unique IPs from stdin and run bulk risk analysis
+#   ./hn                             # Inspect your own public IP
+#   ./hn 20.171.207.12               # Inspect a single IPv4 or IPv6
+#   ./hn AS13335                     # Inspect an ASN
+#   cat access.log | ./hn bulk       # Extract unique IPv4/IPv6 from logs & print colorized risk table
+#   cat access.log | ./hn bulk --json # Output raw JSON instead of formatted table
 
 BASE_URL="${HACKNODE_BASE_URL:-https://hacknode.net}"
 AUTH_ARGS=()
@@ -15,6 +16,7 @@ if [ -n "${HACKNODE_API_KEY:-}" ]; then
 fi
 
 cmd="${1:-}"
+flag="${2:-}"
 
 if [ -z "${cmd}" ]; then
   curl -fsSL "${AUTH_ARGS[@]}" "${BASE_URL}/v1/lookup/me"
@@ -23,16 +25,78 @@ if [ -z "${cmd}" ]; then
 fi
 
 if [ "${cmd}" = "bulk" ]; then
-  ips_json="$(grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}' | awk '!seen[$0]++' | head -n 100 | awk 'BEGIN{printf "["} NR>1{printf ","} {printf "\"%s\"", $0} END{printf "]"}')"
+  if ! command -v python3 >/dev/null 2>&1; then
+    ips_json="$(grep -Eo '([0-9]{1,3}\.){3}[0-9]{1,3}' | awk '!seen[$0]++' | head -n 100 | awk 'BEGIN{printf "["} NR>1{printf ","} {printf "\"%s\"", $0} END{printf "]"}')"
+    curl -fsSL -X POST "${AUTH_ARGS[@]}" -H "Content-Type: application/json" -d "{\"ips\":${ips_json}}" "${BASE_URL}/v1/bulk"
+    echo ""
+    exit 0
+  fi
+
+  raw_input="$(cat)"
+  ips_json="$(printf "%s" "${raw_input}" | python3 -c '
+import ipaddress, json, re, sys
+text = sys.stdin.read()
+cand = re.findall(r"(?:\b(?:\d{1,3}\.){3}\d{1,3}\b|(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{0,4})", text)
+out, seen = [], set()
+for tok in cand:
+    try:
+        ip = str(ipaddress.ip_address(tok))
+        if ip not in seen:
+            seen.add(ip)
+            out.append(ip)
+            if len(out) >= 100:
+                break
+    except ValueError:
+        pass
+print(json.dumps(out))
+')"
+
   if [ "${ips_json}" = "[]" ]; then
-    echo "No IPv4 addresses detected on stdin." >&2
+    echo "No valid IPv4/IPv6 addresses detected on stdin." >&2
     exit 1
   fi
-  curl -fsSL -X POST "${AUTH_ARGS[@]}" \
+
+  resp="$(curl -fsSL -X POST "${AUTH_ARGS[@]}" \
     -H "Content-Type: application/json" \
     -d "{\"ips\":${ips_json}}" \
-    "${BASE_URL}/v1/bulk"
-  echo ""
+    "${BASE_URL}/v1/bulk")"
+
+  if [ "${flag}" = "--json" ]; then
+    printf "%s\n" "${resp}"
+    exit 0
+  fi
+
+  printf "%s" "${resp}" | python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+rows = sorted(data.get("results", []), key=lambda r: r.get("risk", {}).get("score", 0), reverse=True)
+print(f"\nHackNode Bulk Report ({len(rows)} unique IPs · DB {data.get(\"db_version\", \"-\")})")
+print("-" * 88)
+print(f"{\"IP ADDRESS\":<26} {\"CC\":<4} {\"ASN / ORG\":<28} {\"SIGNALS\":<16} {\"RISK\"}")
+print("-" * 88)
+for r in rows:
+    ip = r.get("ip", "")[:25]
+    cc = (r.get("geo", {}).get("country") or "-")[:3]
+    net = r.get("network", {})
+    org = f"{net.get(\"asn\", \"\")} {net.get(\"org\", \"\")}".strip()[:27]
+    fl = r.get("flags", {})
+    sigs = []
+    if fl.get("is_spoofed_bot"): sigs.append("SPOOF")
+    elif fl.get("is_ai_bot"): sigs.append((r.get("bot") or {}).get("name", "BOT"))
+    if fl.get("is_tor"): sigs.append("TOR")
+    if fl.get("is_abuser"): sigs.append("ABUSE")
+    if fl.get("is_vpn"): sigs.append("VPN")
+    elif fl.get("is_proxy"): sigs.append("PROXY")
+    elif fl.get("is_datacenter"): sigs.append("DC")
+    sig_str = (",".join(sigs) or "clean")[:15]
+    rk = r.get("risk", {})
+    sc = rk.get("score", 0)
+    rec = rk.get("recommendation", "allow").upper()
+    color = "\033[31m" if sc >= 75 else ("\033[33m" if sc >= 35 else "\033[32m")
+    reset = "\033[0m"
+    print(f"{ip:<26} {cc:<4} {org:<28} {sig_str:<16} {color}{sc:>3}/100 ({rec}){reset}")
+print("-" * 88)
+'
   exit 0
 fi
 

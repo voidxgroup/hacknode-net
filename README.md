@@ -1,5 +1,10 @@
 # HackNode — IP Risk, Proxy & AI Crawler Intelligence Ecosystem
 
+[![CI](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml/badge.svg)](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Live API](https://img.shields.io/badge/API-hacknode.net-0f172a?logo=cloudflare)](https://hacknode.net)
+[![MCP Server](https://img.shields.io/badge/MCP-Streamable%20HTTP-8b5cf6)](https://hacknode.net/docs#mcp)
+
 [**English**](./README.md) | [**简体中文**](./README.zh-CN.md) | [**Live Lookup**](https://hacknode.net) | [**API & MCP Docs**](https://hacknode.net/docs) | [**Discussions**](https://github.com/voidxgroup/hacknode-net/discussions)
 
 Official SDKs, Cloudflare Worker & Next.js edge guards, Nginx/Caddy rule sync scripts, CLI log analyzer, OpenAPI 3.1 specification, and community intelligence issue trackers for **[hacknode.net](https://hacknode.net)**.
