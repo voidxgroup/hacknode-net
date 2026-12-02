@@ -1,25 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "net.hacknode/mcp",
-  "description": "Sub-millisecond IP risk scoring, Mobile CGNAT & Residential Proxy detection, ASN intelligence, and official AI crawler (GPTBot/ClaudeBot/PerplexityBot) spoof verification.",
-  "status": "active",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voidxgroup/hacknode",
+  "title": "HackNode IP Risk & AI Crawler Intelligence",
+  "description": "Real-time IP risk scoring, proxy/VPN/Tor & mobile CGNAT detection, and AI bot spoof verification.",
+  "websiteUrl": "https://hacknode.net",
   "repository": {
     "url": "https://github.com/voidxgroup/hacknode-net",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.1.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://hacknode.net/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Optional HackNode API key (`Bearer hn_live_...`) for elevated QPS and monthly quotas.",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
+      "url": "https://hacknode.net/mcp"
     }
   ]
 }

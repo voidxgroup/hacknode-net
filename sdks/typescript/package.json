@@ -1,6 +1,6 @@
 {
   "name": "@hacknode/sdk",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zero-dependency TypeScript/JS SDK for HackNode IP Risk, Mobile CGNAT, Residential Proxy & AI Crawler Intelligence (Node.js 22+, Cloudflare Workers, Vercel Edge, Bun, Deno)",
   "type": "module",
   "main": "./dist/index.js",

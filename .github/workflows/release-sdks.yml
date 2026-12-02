@@ -1,0 +1,64 @@
+name: Release SDKs (npm & PyPI)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_npm:
+        description: "Publish @hacknode/sdk to npm (Trusted Publishing / NPM_TOKEN)"
+        required: true
+        default: true
+        type: boolean
+      publish_pypi:
+        description: "Publish hacknode to PyPI (Trusted Publisher)"
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  publish-npm:
+    name: Publish @hacknode/sdk to npm
+    if: ${{ inputs.publish_npm }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Build & publish @hacknode/sdk
+        working-directory: sdks/typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm install
+          npm run build
+          npm publish --provenance --access public
+
+  publish-pypi:
+    name: Publish hacknode to PyPI
+    if: ${{ inputs.publish_pypi }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Build Python sdist & wheel
+        working-directory: sdks/python
+        run: |
+          python3 -m pip install --upgrade build
+          python3 -m build
+
+      - name: Publish to PyPI via OIDC Trusted Publisher
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdks/python/dist/

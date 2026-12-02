@@ -1,9 +1,10 @@
 # HackNode — IP 风险、代理识别与 AI 爬虫核验开源生态库
 
 [![CI](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml/badge.svg)](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/voidxgroup/hacknode-net/sdks/go.svg)](https://pkg.go.dev/github.com/voidxgroup/hacknode-net/sdks/go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Live API](https://img.shields.io/badge/API-hacknode.net-0f172a?logo=cloudflare)](https://hacknode.net)
-[![MCP Server](https://img.shields.io/badge/MCP-Streamable%20HTTP-8b5cf6)](https://hacknode.net/docs#mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP-io.github.voidxgroup%2Fhacknode-8b5cf6)](https://registry.modelcontextprotocol.io)
 
 [**English**](./README.md) | [**简体中文**](./README.zh-CN.md) | [**在线检测**](https://hacknode.net) | [**完整开发文档**](https://hacknode.net/docs) | [**社区讨论区 (Discussions)**](https://github.com/voidxgroup/hacknode-net/discussions)
 
