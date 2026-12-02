@@ -43,5 +43,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: |
-          npx --yes typescript@5.7.2 --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM sdks/typescript/index.ts
+      - name: Typecheck TypeScript SDK
+        run: |
+          npm install --no-save typescript@5.7.2
+          ./node_modules/.bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM sdks/typescript/index.ts
