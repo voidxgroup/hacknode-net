@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_npm:
-        description: "Publish @hacknode/sdk to npm (Trusted Publishing / NPM_TOKEN)"
+        description: "Publish @hacknode/sdk to npm (skips automatically if version already live)"
         required: true
         default: true
         type: boolean
@@ -32,11 +32,16 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Build & publish @hacknode/sdk
+      - name: Build & publish @hacknode/sdk (idempotent)
         working-directory: sdks/typescript
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          VER=$(node -p "require('./package.json').version")
+          if npm view "@hacknode/sdk@${VER}" version >/dev/null 2>&1; then
+            echo "@hacknode/sdk@${VER} is already published on npm — skipping."
+            exit 0
+          fi
           npm install
           npm run build
           npm publish --provenance --access public
@@ -62,3 +67,4 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: sdks/python/dist/
+          skip-existing: true

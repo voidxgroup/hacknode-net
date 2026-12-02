@@ -13,17 +13,19 @@ keywords = ["ip-intelligence", "proxy-detection", "residential-proxy", "ai-crawl
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Security",
   "Topic :: Internet :: WWW/HTTP",
 ]
-py-modules = ["hacknode"]
 
 [project.urls]
 Homepage = "https://hacknode.net"
 Documentation = "https://hacknode.net/docs"
 Repository = "https://github.com/voidxgroup/hacknode-net"
+
+[tool.setuptools]
+py-modules = ["hacknode"]

@@ -1,9 +1,10 @@
 # HackNode — IP Risk, Proxy & AI Crawler Intelligence Ecosystem
 
 [![CI](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml/badge.svg)](https://github.com/voidxgroup/hacknode-net/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@hacknode/sdk?color=cb3837&logo=npm)](https://www.npmjs.com/package/@hacknode/sdk)
+[![PyPI](https://img.shields.io/pypi/v/hacknode?color=3775a9&logo=pypi&logoColor=white)](https://pypi.org/project/hacknode/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/voidxgroup/hacknode-net/sdks/go.svg)](https://pkg.go.dev/github.com/voidxgroup/hacknode-net/sdks/go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
-[![Live API](https://img.shields.io/badge/API-hacknode.net-0f172a?logo=cloudflare)](https://hacknode.net)
 [![MCP Registry](https://img.shields.io/badge/MCP-io.github.voidxgroup%2Fhacknode-8b5cf6)](https://registry.modelcontextprotocol.io)
 
 [**English**](./README.md) | [**简体中文**](./README.zh-CN.md) | [**Live Lookup**](https://hacknode.net) | [**API & MCP Docs**](https://hacknode.net/docs) | [**Discussions**](https://github.com/voidxgroup/hacknode-net/discussions)
