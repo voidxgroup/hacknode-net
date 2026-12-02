@@ -11,7 +11,8 @@ jobs:
     name: Validate SDKs, OpenAPI & Scripts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v5
 
       - name: Validate OpenAPI 3.1 JSON
         run: |
@@ -32,17 +33,10 @@ jobs:
         run: |
           python3 -m py_compile sdks/python/hacknode.py
 
-      - name: Setup Go & Validate Go SDK
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
-      - run: |
+      - name: Validate Go SDK
+        run: |
           cd sdks/go && go vet ./... && go build ./...
 
-      - name: Setup Node & Validate TypeScript SDK
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       - name: Typecheck TypeScript SDK
         run: |
           npm install --no-save typescript@5.7.2
