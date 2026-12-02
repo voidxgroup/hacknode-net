@@ -1,0 +1,7 @@
+example.com {
+    # Block LLM training crawlers while allowing AI search citations (OAI-SearchBot, PerplexityBot)
+    @blocked_ai_bots header_regexp User-Agent (?i)(claudebot|claude-web|anthropic-ai|applebot-extended|bytespider|ccbot|google-extended|meta-externalagent|gptbot)
+    respond @blocked_ai_bots "Blocked AI Crawler" 403
+
+    reverse_proxy 127.0.0.1:8080
+}

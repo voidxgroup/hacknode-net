@@ -1,0 +1,44 @@
+name: "🤖 Submit New AI Crawler / Bot Feed (提交新 AI 爬虫线索)"
+description: "Propose a newly observed AI crawler User-Agent or official published IP JSON/CIDR feed."
+title: "[AI Crawler] "
+labels: ["ai-crawler"]
+body:
+  - type: input
+    id: bot_name
+    attributes:
+      label: "Bot / Crawler Name (爬虫名称)"
+      placeholder: "e.g. DuckAssistBot / MistralBot"
+    validations:
+      required: true
+  - type: input
+    id: vendor
+    attributes:
+      label: "Vendor / Organization (所属厂商)"
+      placeholder: "e.g. DuckDuckGo / Mistral AI"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Primary Purpose (主要用途分类)"
+      options:
+        - "ai_training (Model Training / 大模型语料训练)"
+        - "ai_search (AI Search & Citation / AI 搜索引擎检索)"
+        - "ai_user_fetch (User-Triggered Fetch / 用户对话实时触发)"
+        - "Unclear / Unverified Scraper (未知或疑似未公开采集器)"
+    validations:
+      required: true
+  - type: textarea
+    id: user_agent
+    attributes:
+      label: "Observed User-Agent String (完整 User-Agent 样本)"
+      placeholder: "Mozilla/5.0 (compatible; ExampleBot/1.0; +https://example.com/bot)"
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: "Official Documentation or IP Ranges URL (官方文档或 IP 段 JSON 地址)"
+      placeholder: "https://example.com/ips.json"
+    validations:
+      required: false

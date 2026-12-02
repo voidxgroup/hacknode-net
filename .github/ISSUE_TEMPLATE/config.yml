@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Community Discussions & Q&A (社区交流与接入答疑)
+    url: https://github.com/voidxgroup/hacknode-net/discussions
+    about: Ask integration questions, share WAF/anti-bot rules, and vote on upcoming features.
+  - name: 📖 Official API & MCP Documentation (官方文档)
+    url: https://hacknode.net/docs
+    about: Complete reference for REST API, curl CLI, Webhooks, and MCP Server.

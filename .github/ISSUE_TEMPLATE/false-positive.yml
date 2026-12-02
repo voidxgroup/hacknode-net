@@ -1,0 +1,43 @@
+name: "🛡️ IP / ASN False Positive Report (IP 误报申诉)"
+description: "Report an IP address, CIDR range, or ASN whose risk score, proxy/VPN flag, or network type is misclassified."
+title: "[False Positive] "
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep HackNode accurate! Please provide the affected IP/CIDR and network context below. (感谢反馈误报线索，核实后将在每日自动编译中修正。)
+  - type: input
+    id: ip_or_cidr
+    attributes:
+      label: "IP Address, CIDR, or ASN (受影响的 IP / 网段 / ASN)"
+      placeholder: "e.g. 203.0.113.42 or 203.0.113.0/24 or AS12345"
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_type
+    attributes:
+      label: "Actual Network Usage (实际网络用途)"
+      options:
+        - "Residential ISP (家庭宽带)"
+        - "Corporate / Office Network (企业办公专线)"
+        - "Education / Research Network (高校/科研网)"
+        - "Official Search / AI Crawler (官方正版爬虫)"
+        - "Cloud / Hosting Server without Abuse (正常业务云服务器，非代理/攻击源)"
+    validations:
+      required: true
+  - type: textarea
+    id: current_output
+    attributes:
+      label: "Current Lookup Output or Flags (当前返回的异常标签或风险分)"
+      description: "Paste the output of `curl hacknode.net/<ip>` or describe which flag (`is_vpn`, `is_abuser`, `is_datacenter`, etc.) is inaccurate."
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: "Verification Details / RDAP / PeeringDB / Official Docs (核实依据)"
+      placeholder: "WHOIS/RDAP ownership, ISP website, rDNS hostname pattern, or official IP list link..."
+    validations:
+      required: false

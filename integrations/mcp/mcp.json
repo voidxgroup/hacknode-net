@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "hacknode": {
+      "url": "https://hacknode.net/mcp",
+      "headers": {
+        "Authorization": "Bearer hn_live_replace_with_your_api_key"
+      }
+    }
+  }
+}

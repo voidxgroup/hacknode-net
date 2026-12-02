@@ -1,0 +1,161 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HackNode IP Risk, Proxy & AI Crawler Intelligence API",
+    "version": "1.3.0",
+    "description": "Sub-millisecond IPv4/IPv6 risk scoring, datacenter/proxy/VPN/Tor detection, official AI crawler verification, ASN intelligence, and bulk log analysis.",
+    "contact": {
+      "name": "HackNode",
+      "url": "https://hacknode.net"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/voidxgroup/hacknode-net/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hacknode.net",
+      "description": "Primary HTTPS Gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "hn_live_..."
+      }
+    }
+  },
+  "paths": {
+    "/v1/lookup/me": {
+      "get": {
+        "summary": "Inspect caller's own public IP",
+        "parameters": [
+          {
+            "name": "check_ua",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["1"] },
+            "description": "Set to 1 to verify caller's own User-Agent header"
+          }
+        ],
+        "responses": {
+          "200": { "description": "LookupResult JSON" }
+        }
+      }
+    },
+    "/v1/lookup/{ip}": {
+      "get": {
+        "summary": "Inspect any IPv4 or IPv6 address",
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "example": "20.171.207.12" }
+          },
+          {
+            "name": "ua",
+            "in": "query",
+            "required": false,
+            "description": "Optional User-Agent header to verify genuine vs spoofed AI crawlers",
+            "schema": { "type": "string", "example": "GPTBot/1.2" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "LookupResult JSON" },
+          "400": { "description": "Invalid IP address" },
+          "429": { "description": "Rate limit exceeded" }
+        }
+      }
+    },
+    "/v1/bulk": {
+      "post": {
+        "summary": "Batch inspect up to 100–500 unique IPv4/IPv6 addresses",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["ips"],
+                "properties": {
+                  "ips": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "example": ["20.171.207.12", "185.220.101.45", "1.1.1.1"]
+                  },
+                  "user_agent": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Bulk lookup results" }
+        }
+      }
+    },
+    "/v1/asn/{asn}": {
+      "get": {
+        "summary": "Retrieve ASN profile, IPv4/IPv6 footprint, and baseline risk",
+        "parameters": [
+          {
+            "name": "asn",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "example": "AS13335" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "ASN metadata JSON" }
+        }
+      }
+    },
+    "/v1/asns": {
+      "get": {
+        "summary": "Search and paginate global ASN directory",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["hosting", "isp", "business", "edu"] } },
+          { "name": "country", "in": "query", "schema": { "type": "string", "example": "US" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated ASN list" }
+        }
+      }
+    },
+    "/v1/ai-bots": {
+      "get": {
+        "summary": "List tracked official AI crawlers and live CIDR counts",
+        "responses": {
+          "200": { "description": "AI crawler catalog JSON" }
+        }
+      }
+    },
+    "/v1/ai-bots/rules": {
+      "get": {
+        "summary": "Export ready-to-deploy robots.txt, Nginx, Caddy, or Cloudflare WAF rules",
+        "parameters": [
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["robots", "nginx", "cloudflare", "caddy"] } },
+          { "name": "preset", "in": "query", "schema": { "type": "string", "enum": ["training", "all"] } }
+        ],
+        "responses": {
+          "200": { "description": "Plain-text rule snippet" }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Service health and database freshness telemetry",
+        "responses": {
+          "200": { "description": "Health telemetry JSON" }
+        }
+      }
+    }
+  }
+}

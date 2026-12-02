@@ -1,0 +1,14 @@
+{
+  "name": "@hacknode/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/JS SDK for HackNode IP Risk, Proxy & AI Crawler Intelligence (Node.js, Cloudflare Workers, Vercel Edge, Bun, Deno)",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voidxgroup/hacknode-net.git",
+    "directory": "sdks/typescript"
+  }
+}

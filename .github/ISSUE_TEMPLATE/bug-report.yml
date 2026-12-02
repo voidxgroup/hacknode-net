@@ -1,0 +1,27 @@
+name: "🐛 SDK / Integration Bug Report (SDK 与模板问题反馈)"
+description: "Report an issue in one of the official SDKs, edge middlewares, or CLI scripts."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Component (所属模块)"
+      options:
+        - "TypeScript / JS SDK"
+        - "Python SDK"
+        - "Go SDK"
+        - "Cloudflare Worker Integration"
+        - "Next.js Middleware"
+        - "Nginx / Caddy Sync Script"
+        - "MCP Server Integration"
+        - "CLI (cli/hn)"
+        - "REST API / Web UI"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Steps to Reproduce & Expected Behavior (复现步骤与预期表现)"
+    validations:
+      required: true

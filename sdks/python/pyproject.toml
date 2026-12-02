@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hacknode"
+version = "1.0.0"
+description = "Zero-dependency Python client for HackNode IP Risk, Proxy & AI Crawler Intelligence"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+py-modules = ["hacknode"]
