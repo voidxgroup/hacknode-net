@@ -1,10 +1,41 @@
 {
   "name": "@hacknode/sdk",
-  "version": "1.0.0",
-  "description": "Zero-dependency TypeScript/JS SDK for HackNode IP Risk, Proxy & AI Crawler Intelligence (Node.js, Cloudflare Workers, Vercel Edge, Bun, Deno)",
+  "version": "1.1.0",
+  "description": "Zero-dependency TypeScript/JS SDK for HackNode IP Risk, Mobile CGNAT, Residential Proxy & AI Crawler Intelligence (Node.js 22+, Cloudflare Workers, Vercel Edge, Bun, Deno)",
   "type": "module",
-  "main": "./index.ts",
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "index.ts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ip-intelligence",
+    "proxy-detection",
+    "residential-proxy",
+    "ai-crawler",
+    "gptbot",
+    "claudebot",
+    "fraud-detection",
+    "cloudflare-workers"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

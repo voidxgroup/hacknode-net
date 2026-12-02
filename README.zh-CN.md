@@ -31,9 +31,9 @@ curl -s "https://hacknode.net/v1/lookup/73.15.22.9?ua=GPTBot/1.2"
 
 | 目录 | 说明 |
 | :--- | :--- |
-| [`sdks/typescript`](./sdks/typescript) | 零依赖 TypeScript / JS 客户端（支持 Node.js、Cloudflare Workers、Vercel Edge、Bun） |
-| [`sdks/python`](./sdks/python) | 零依赖 Python 3.9+ 客户端与 Webhook 验签工具（适配 FastAPI / Django / 数据脚本） |
-| [`sdks/go`](./sdks/go) | 纯标准库 Go 客户端、`net/http` 拦截中间件与 Webhook 签名校验 |
+| [`sdks/typescript`](./sdks/typescript) | 零依赖 TypeScript 5.9+ / JS 客户端（支持 Node.js 20+、Cloudflare Workers、Vercel Edge、Bun） |
+| [`sdks/python`](./sdks/python) | 零依赖 Python 3.11+ 客户端与 Webhook 验签工具（适配 FastAPI / Django / 数据脚本） |
+| [`sdks/go`](./sdks/go) | 纯标准库 Go 1.25+ 客户端、`net/http` 拦截中间件与 Webhook 签名校验 |
 | [`integrations/cloudflare-worker`](./integrations/cloudflare-worker) | Cloudflare Worker 边缘防伪造 AI 爬虫与高危 IP 拦截模板（内置边缘缓存省配额） |
 | [`integrations/nextjs-middleware`](./integrations/nextjs-middleware) | Next.js `middleware.ts` 注册登录防薅羊毛 + 官方 AI 搜索爬虫放行模板 |
 | [`integrations/nginx-auto-sync`](./integrations/nginx-auto-sync) | Linux 运维定时同步 `/v1/ai-bots/rules?format=nginx` 脚本（带 `nginx -t` 安全校验回滚） |

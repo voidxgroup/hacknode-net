@@ -21,9 +21,11 @@ export interface LookupResult {
   };
   flags: {
     is_datacenter: boolean;
+    is_mobile?: boolean;
     is_proxy: boolean;
     is_vpn: boolean;
     is_tor: boolean;
+    is_residential_proxy?: boolean;
     is_abuser: boolean;
     is_ai_bot: boolean;
     is_spoofed_bot: boolean;
@@ -46,6 +48,47 @@ export interface LookupResult {
     latency_ms: number;
     db_version: string;
   };
+}
+
+export interface AIBotDetail {
+  id: string;
+  slug: string;
+  name: string;
+  owner: string;
+  category: string;
+  description: string;
+  user_agent_tokens: string[];
+  robots_token: string;
+  official_ip_url?: string;
+  docs_url: string;
+  has_official_ips: boolean;
+  verification_mode: string;
+  prefix_count?: number;
+  ipv4_prefixes: string[];
+  ipv6_prefixes: string[];
+  total_ipv4: number;
+  db_version: string;
+}
+
+export interface CountrySummary {
+  country: string;
+  total_asns: number;
+  total_ipv4: number;
+  total_ipv6_prefixes: number;
+  avg_risk_baseline: number;
+  type_counts: Record<string, number>;
+  type_ipv4: Record<string, number>;
+  top_asns: Array<{
+    asn: number | string;
+    org_name: string;
+    domain?: string;
+    country: string;
+    network_type: string;
+    ipv4_count: number;
+    ipv6_prefix_count: number;
+    risk_baseline: number;
+  }>;
+  db_version: string;
 }
 
 export interface HackNodeOptions {
@@ -111,6 +154,31 @@ export class HackNodeClient {
     }
     const data = (await res.json()) as { results: LookupResult[] };
     return data.results || [];
+  }
+
+  async lookupAIBot(slug: string): Promise<AIBotDetail> {
+    const res = await fetch(`${this.baseUrl}/v1/ai-bots/${encodeURIComponent(slug)}`, {
+      headers: this.headers(),
+      signal: AbortSignal.timeout(this.timeoutMs),
+    });
+    if (!res.ok) {
+      throw new Error(`HackNode AI Bot API ${res.status}`);
+    }
+    return (await res.json()) as AIBotDetail;
+  }
+
+  async lookupCountry(countryCode: string, limit = 50): Promise<CountrySummary> {
+    const res = await fetch(
+      `${this.baseUrl}/v1/countries/${encodeURIComponent(countryCode.toUpperCase())}?limit=${limit}`,
+      {
+        headers: this.headers(),
+        signal: AbortSignal.timeout(this.timeoutMs),
+      }
+    );
+    if (!res.ok) {
+      throw new Error(`HackNode Country API ${res.status}`);
+    }
+    return (await res.json()) as CountrySummary;
   }
 }
 

@@ -52,9 +52,11 @@ curl -s "https://hacknode.net/v1/lookup/73.15.22.9?ua=GPTBot/1.2"
   },
   "flags": {
     "is_datacenter": true,
+    "is_mobile": false,
     "is_proxy": false,
     "is_vpn": false,
     "is_tor": false,
+    "is_residential_proxy": false,
     "is_abuser": false,
     "is_ai_bot": true,
     "is_spoofed_bot": false
@@ -87,9 +89,9 @@ curl -s "https://hacknode.net/v1/lookup/73.15.22.9?ua=GPTBot/1.2"
 
 | Directory | Description |
 | :--- | :--- |
-| [`sdks/typescript`](./sdks/typescript) | Zero-dependency TypeScript / JS client for Node.js, Cloudflare Workers, Vercel Edge, Deno & Bun |
-| [`sdks/python`](./sdks/python) | Zero-dependency Python 3.9+ client + HMAC webhook verifier for FastAPI, Django & data pipelines |
-| [`sdks/go`](./sdks/go) | Pure stdlib Go client, `net/http` middleware, and webhook signature verifier |
+| [`sdks/typescript`](./sdks/typescript) | Zero-dependency TypeScript 5.9+ / JS client for Node.js 20+, Cloudflare Workers, Vercel Edge, Deno & Bun |
+| [`sdks/python`](./sdks/python) | Zero-dependency Python 3.11+ client + HMAC webhook verifier for FastAPI, Django & data pipelines |
+| [`sdks/go`](./sdks/go) | Pure stdlib Go 1.25+ client, `net/http` middleware, and webhook signature verifier |
 | [`integrations/cloudflare-worker`](./integrations/cloudflare-worker) | Edge Worker that blocks spoofed AI bots & high-risk IPs with Cloudflare Cache API caching |
 | [`integrations/nextjs-middleware`](./integrations/nextjs-middleware) | Next.js `middleware.ts` protecting auth/signup routes & verifying official AI search crawlers |
 | [`integrations/nginx-auto-sync`](./integrations/nginx-auto-sync) | Safe daily cron script syncing `/v1/ai-bots/rules?format=nginx` with `nginx -t` validation |

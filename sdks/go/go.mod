@@ -1,3 +1,3 @@
 module github.com/voidxgroup/hacknode-net/sdks/go
 
-go 1.22
+go 1.25

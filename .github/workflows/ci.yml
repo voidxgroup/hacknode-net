@@ -14,14 +14,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Validate OpenAPI 3.1 JSON
+      - name: Setup Go (latest stable)
+        uses: actions/setup-go@v6
+        with:
+          go-version: "stable"
+          cache: false
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Validate OpenAPI 3.1 & MCP Registry JSON
         run: |
           python3 -c '
           import json
           spec = json.load(open("openapi/openapi.json"))
           assert spec.get("openapi") == "3.1.0"
           assert "/v1/lookup/{ip}" in spec.get("paths", {})
-          print("OpenAPI paths:", len(spec["paths"]))
+          assert "/v1/ai-bots/{slug}" in spec.get("paths", {})
+          assert "/v1/countries/{cc}" in spec.get("paths", {})
+          mcp = json.load(open("integrations/mcp/server.json"))
+          assert mcp.get("remotes")[0]["url"] == "https://hacknode.net/mcp"
+          print("OpenAPI paths:", len(spec["paths"]), "MCP remote:", mcp["remotes"][0]["url"])
           '
 
       - name: Validate Shell Scripts
@@ -29,7 +44,7 @@ jobs:
           bash -n cli/hn
           bash -n integrations/nginx-auto-sync/sync-ai-bots.sh
 
-      - name: Validate Python SDK
+      - name: Validate Python 3.11+ SDK
         run: |
           python3 -m py_compile sdks/python/hacknode.py
 
@@ -37,7 +52,7 @@ jobs:
         run: |
           cd sdks/go && go vet ./... && go build ./...
 
-      - name: Typecheck TypeScript SDK
+      - name: Typecheck TypeScript SDK (TS 5.9)
         run: |
-          npm install --no-save typescript@5.7.2
-          ./node_modules/.bin/tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM sdks/typescript/index.ts
+          npm install --no-save typescript@^5.9.0
+          ./node_modules/.bin/tsc --noEmit -p sdks/typescript/tsconfig.json

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["voidxgroup"],
+  "name": "HackNode IP & AI Crawler Intelligence",
+  "url": "https://hacknode.net/mcp",
+  "transport": "streamable-http"
+}

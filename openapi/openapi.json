@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "HackNode IP Risk, Proxy & AI Crawler Intelligence API",
-    "version": "1.3.0",
-    "description": "Sub-millisecond IPv4/IPv6 risk scoring, datacenter/proxy/VPN/Tor detection, official AI crawler verification, ASN intelligence, and bulk log analysis.",
+    "version": "1.4.0",
+    "description": "Sub-millisecond IPv4/IPv6 risk scoring, datacenter/mobile CGNAT/residential proxy/VPN/Tor detection, 14-day threat time-decay, official AI crawler verification, ASN & Country intelligence, and bulk log analysis.",
     "contact": {
       "name": "HackNode",
       "url": "https://hacknode.net"
@@ -85,7 +85,7 @@
                   "ips": {
                     "type": "array",
                     "items": { "type": "string" },
-                    "example": ["20.171.207.12", "185.220.101.45", "1.1.1.1"]
+                    "example": ["20.171.207.12", "185.220.101.45", "172.56.21.40"]
                   },
                   "user_agent": { "type": "string" }
                 }
@@ -119,7 +119,7 @@
         "summary": "Search and paginate global ASN directory",
         "parameters": [
           { "name": "q", "in": "query", "schema": { "type": "string" } },
-          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["hosting", "isp", "business", "edu"] } },
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["hosting", "isp", "mobile", "business", "edu"] } },
           { "name": "country", "in": "query", "schema": { "type": "string", "example": "US" } },
           { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } },
           { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } }
@@ -129,11 +129,35 @@
         }
       }
     },
+    "/v1/countries/{cc}": {
+      "get": {
+        "summary": "Retrieve national ASN count, IPv4/IPv6 scale, ISP/Mobile/Hosting share, and top ASNs",
+        "parameters": [
+          { "name": "cc", "in": "path", "required": true, "schema": { "type": "string", "example": "US" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 50 } }
+        ],
+        "responses": {
+          "200": { "description": "Country intelligence summary JSON" }
+        }
+      }
+    },
     "/v1/ai-bots": {
       "get": {
         "summary": "List tracked official AI crawlers and live CIDR counts",
         "responses": {
           "200": { "description": "AI crawler catalog JSON" }
+        }
+      }
+    },
+    "/v1/ai-bots/{slug}": {
+      "get": {
+        "summary": "Retrieve detailed AI crawler profile and live official IPv4/IPv6 CIDRs (supports .txt or ?format=txt)",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string", "example": "gptbot" } },
+          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["json", "txt"] } }
+        ],
+        "responses": {
+          "200": { "description": "AI crawler detail JSON or plain-text CIDR feed" }
         }
       }
     },
@@ -146,6 +170,14 @@
         ],
         "responses": {
           "200": { "description": "Plain-text rule snippet" }
+        }
+      }
+    },
+    "/v1/feedback/false-positive": {
+      "post": {
+        "summary": "Submit a Turnstile-verified IP/CIDR false-positive classification report",
+        "responses": {
+          "201": { "description": "Report queued for review" }
         }
       }
     },
